@@ -1,0 +1,53 @@
+/sbin (system binaris ... help to create user and deltete user  check cpu and memory and  ) use for adminstarive command
+
+/lib (system libaris thats use kernal only not user)
+ 
+
+boot (start and restart linux machine)
+
+
+/user/bin  (user binaris  for regural user command for user)
+
+
+user (store user specific file formate data)
+
+
+srv (for reltaed for server  like configuration file)
+
+
+/opt ( for commnd directry for your thirdparty depndencyes)
+
+
+
+/mnt (mount for storge like docker volume mount with external storage to internal storage)
+
+
+
+/media (for mp3 and m4 and other playbale file)
+
+
+/var (use to stre logs and libaries file)
+
+
+/home (for all user list )
+
+
+
+/data (for store data)
+
+
+/proc (prosess and keernal )
+
+/tmp (for store tempurarry file)
+
+
+/root (home directry of a root)
+
+
+/run (store run time data of the process)
+
+
+/etc ( like seetings of your laptop all system configuration files)
+
+
+

@@ -1,0 +1,13 @@
+গুলো থেকে বুঝতে পারবে:
+- type -a ls → ls-এর সব available definitions।
+- which ls → executable-এর location (সাধারণত)।
+- alias ls → alias কীভাবে সেট করা আছে।
+- type cd → built-in কিনা।
+- type mkdir → command-এর ধরন।
+5. তোমার জন্য গুরুত্বপূর্ণ
+Command	Type
+ls	Alias (তোমার terminal-এ)
+cd	Shell Built-in
+mkdir	External executable
+grep	External executable
+export	Shell Built-in

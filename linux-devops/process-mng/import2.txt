@@ -1,0 +1,176 @@
+
+Linux-এ Kill (SIGTERM) এবং Quit (SIGQUIT)-এর মধ্যে পার্থক্য হলো:
+
+1. Kill – SIGTERM (15)
+Process-কে বন্ধ হওয়ার জন্য request পাঠায়।
+
+Process বন্ধ হওয়ার আগে cleanup করার সুযোগ পায়।
+
+Process চাইলে এই signal handle বা ignore করতে পারে।
+
+Command:
+
+kill <PID>
+
+2. Quit – SIGQUIT (3)
+Process-কে quit করার signal পাঠায়।
+
+Default action হলো process বন্ধ করা।
+
+Debugging-এর জন্য core dump তৈরি করার চেষ্টা করে।
+
+Command:
+
+kill -QUIT <PID>
+
+Difference
+Kill (SIGTERM)
+
+Quit (SIGQUIT)
+
+Signal 15
+
+Signal 3
+
+Gracefully বন্ধ করার request
+
+Quit করার request
+
+Cleanup করার সুযোগ দেয়
+
+Core dump তৈরি করতে পারে
+
+Handle বা ignore করা যায়
+
+Handle বা ignore করা যায়
+
+সহজ উদাহরণ
+ধরো, তুমি একটা program চালাচ্ছো।
+
+SIGTERM: Program-কে বলছো, "তুমি কাজ শেষ করে সুন্দরভাবে বন্ধ হয়ে যাও।"
+
+SIGQUIT: Program-কে বলছো, "তুমি quit করো এবং debugging-এর জন্য core dump তৈরি করার চেষ্টা করো।"
+
+Interview Answer
+Kill (SIGTERM): Process-কে gracefully terminate করার request পাঠায়।
+
+Quit (SIGQUIT): Process-কে quit করার signal পাঠায় এবং core dump তৈরি করতে পারে।
+
+মনে রাখবে:
+
+kill PID = Normal termination request
+
+kill -3 PID = Quit
+
+kill -9 PID = Forcefully terminate
+
+kill -STOP PID = Pause
+
+kill -CONT PID = Resume
+
+sigkill vs sigquit
+Linux-এ SIGKILL vs SIGQUIT দুটোই process বন্ধ করতে পারে, কিন্তু কাজ করার পদ্ধতি আলাদা।
+
+1. SIGKILL (Signal 9)
+Process-কে জোর করে terminate করে।
+
+Process এই signal handle বা ignore করতে পারে না।
+
+Cleanup করার সুযোগ পায় না।
+
+Core dump তৈরি করে না।
+
+Command:
+
+kill -9 <PID>
+
+2. SIGQUIT (Signal 3)
+Process-কে quit করার signal পাঠায়।
+
+Process এই signal handle বা ignore করতে পারে।
+
+Default action হলো process terminate করা।
+
+Core dump তৈরি করার চেষ্টা করে।
+
+Command:
+
+kill -3 <PID>
+
+Difference
+SIGKILL
+
+SIGQUIT
+
+Signal 9
+
+Signal 3
+
+Forcefully terminate
+
+Quit request
+
+Ignore করা যায় না
+
+Handle বা ignore করা যায়
+
+Cleanup করার সুযোগ নেই
+
+Custom handler cleanup করতে পারে
+
+Core dump হয় না
+
+Core dump হতে পারে
+
+সহজ উদাহরণ
+ধরো, একটি program চলছে।
+
+SIGQUIT: Program-কে বলছো, "Quit করো, debugging-এর জন্য core dump-ও তৈরি করতে পারো।"
+
+SIGKILL: Program-কে সরাসরি জোর করে বন্ধ করে দিচ্ছো।
+
+Interview Answer
+SIGKILL: It forcefully terminates a process and cannot be caught, blocked, or ignored.
+
+SIGQUIT: It terminates a process by default and may generate a core dump. It can be caught or handled by the process.
+
+Remember
+kill -9 PID → Force stop
+
+kill -3 PID → Quit + possible core dump
+
+kill PID → Graceful termination request (SIGTERM)
+
+core dump mane
+Core Dump হলো কোনো program crash বা নির্দিষ্ট signal-এর কারণে বন্ধ হয়ে গেলে তার memory-এর কিছু তথ্য একটি file-এ save হওয়া।
+
+এই file ব্যবহার করে developer বুঝতে পারে program কেন crash করেছে।
+
+সহজ উদাহরণ
+ধরো, তুমি একটি software চালাচ্ছো। হঠাৎ software crash করল।
+
+তখন core dump তৈরি হলে developer সেটি পরীক্ষা করে জানতে পারে:
+
+Program কোথায় crash করেছে।
+
+কোন function চলছিল।
+
+Crash হওয়ার সময় memory-তে কী তথ্য ছিল।
+
+কী কারণে problem হয়েছে।
+
+Linux-এ Core Dump check
+ulimit -c
+
+এটি core dump-এর size limit দেখায়।
+
+cat /proc/sys/kernel/core_pattern
+
+এটি core dump কোথায় বা কীভাবে save হবে, সেই configuration দেখায়।
+
+Interview Answer
+Core Dump: A core dump is a file containing a snapshot of a process's memory and execution state when it crashes. Developers use it to debug the problem.
+
+মনে রাখবে: Core Dump = Crash-এর সময় program-এর memory ও execution information-এর snapshot।
+
+

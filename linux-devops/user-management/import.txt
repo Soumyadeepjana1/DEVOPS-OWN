@@ -1,0 +1,127 @@
+
+Linux User Management
+Linux-এ User Management হলো Linux system-এ বিভিন্ন user তৈরি করা, modify করা, delete করা এবং তাদের access ও permissions নিয়ন্ত্রণ করার process।
+
+সহজভাবে ধরো, একটি company-তে ৩ জন employee Linux server ব্যবহার করছে:
+
+Developer
+
+Tester
+
+Admin
+
+তিনজনের আলাদা username, password, group এবং permissions থাকতে পারে। এগুলো manage করাই User Management।
+
+1. Linux User Types
+Linux-এ প্রধানত দুই ধরনের user account দেখা যায়:
+
+User
+
+UID
+
+কাজ
+
+Root
+
+0
+
+Full system administrator
+
+Regular User
+
+Usually 1000+
+
+Normal system operations
+
+Root হলো Linux-এর superuser। তার system-wide administrative privileges থাকে।
+
+2. Important User Management Commands
+Command
+
+কাজ
+
+whoami
+
+Current username
+
+id
+
+User ID এবং Group ID
+
+who
+
+Logged-in users
+
+useradd
+
+New user create
+
+adduser
+
+User create (Ubuntu interactive helper)
+
+passwd
+
+Password set/change
+
+usermod
+
+Modify user
+
+userdel
+
+Delete user
+
+su
+
+Switch user
+
+sudo
+
+Administrative command execute
+
+3. Create a New User
+ধরো তুমি developer নামে user তৈরি করতে চাও।
+
+sudo adduser developer
+
+এটি তোমাকে password এবং কিছু optional information দিতে বলবে।
+
+Verify:
+
+id developer
+
+অথবা:
+
+getent passwd developer
+
+4. Change User Password
+sudo passwd developer
+
+এটি developer user-এর password পরিবর্তন করবে।
+
+5. Modify User
+ধরো তুমি developer user-কে devops group-এ যুক্ত করতে চাও।
+
+sudo usermod -aG devops developer
+
+এখানে:
+
+usermod = Modify user
+
+-a = Append
+
+-G = Supplementary group
+
+devops = Group name
+
+developer = Username
+
+6. Delete a User
+sudo userdel developer
+
+এটি user account delete করবে।
+
+Home directory-সহ delete করতে:
+
+sudo userdel -r developer

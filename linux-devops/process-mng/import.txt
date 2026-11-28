@@ -1,0 +1,250 @@
+what linux process management and type
+Linux Process Management & Types
+Linux-এ Process Management হলো Linux operating system-এ চলমান programs বা processes-কে monitor, control, start, stop এবং manage করার পদ্ধতি।
+
+সহজভাবে ধরো, তুমি Ubuntu terminal-এ এই command চালালে:
+
+nano app.txt
+
+এখন nano একটি running process। যতক্ষণ nano চলছে, Linux সেটিকে manage করছে।
+
+DevOps এবং Linux System Administration-এর জন্য এটি খুব গুরুত্বপূর্ণ।
+
+1. What is a Process?
+Process = A running instance of a program.
+
+উদাহরণ:
+
+nginx → Web server process
+
+docker → Docker-related process
+
+sshd → SSH service process
+
+python → Python program process
+
+প্রতিটি process-এর একটি unique Process ID থাকে, যাকে PID বলে।
+
+Example:
+
+ps aux
+
+Output:
+
+USER       PID  %CPU %MEM COMMAND
+root         1   0.0  0.1 /bin/bash
+root        25   0.0  0.1 nano app.txt
+এখানে 25 হলো nano process-এর PID (উদাহরণ)।
+
+2. Types of Linux Processes
+Linux process-এর কয়েকটি গুরুত্বপূর্ণ category আছে।
+
+Linux Process Types
+1. Foreground Process
+
+যে process terminal-এর সঙ্গে interact করে এবং terminal ব্যবহার করে চলে।
+
+Example: nano, top
+
+2. Background Process
+
+যে process terminal-কে block না করে background-এ চলে।
+
+Example:
+
+sleep 100 &
+
+3. Daemon Process
+
+Background-এ service হিসেবে চলে এবং সাধারণত system-এর বিভিন্ন কাজ পরিচালনা করে।
+
+Example: sshd, cron
+
+4. Orphan Process
+
+Parent process শেষ হয়ে গেলে child process চলতে থাকলে, সেটি সাধারণত PID 1 বা অন্য subreaper-এর অধীনে re-parent হয়।
+
+5. Zombie Process
+
+Child process শেষ হয়েছে, কিন্তু parent এখনও তার exit status collect করেনি। তখন process table-এ zombie entry থাকে।
+
+3. Process States in Linux
+Linux process বিভিন্ন state-এর মধ্যে থাকে।
+
+State
+
+Meaning
+
+R
+
+Running or Runnable
+
+S
+
+Interruptible Sleep
+
+D
+
+Uninterruptible Sleep
+
+T
+
+Stopped
+
+Z
+
+Zombie
+
+I
+
+Idle kernel thread
+
+এই state-গুলো দেখতে:
+
+ps aux
+
+অথবা:
+
+top
+
+4. Important Process Management Commands
+Command
+
+কাজ
+
+ps
+
+Running processes দেখায়
+
+ps aux
+
+Detailed process list
+
+top
+
+Live process monitoring
+
+htop
+
+Interactive process monitoring
+
+pidof
+
+Program-এর PID দেখায়
+
+pgrep
+
+Process search
+
+kill
+
+PID দিয়ে signal পাঠায়
+
+pkill
+
+Name দিয়ে process-এ signal পাঠায়
+
+jobs
+
+Current shell-এর background jobs
+
+bg
+
+Job background-এ resume
+
+fg
+
+Job foreground-এ resume
+
+nice
+
+Process priority দিয়ে start
+
+renice
+
+Running process-এর priority change
+
+5. Practical Lab – Process Management
+তুমি যেহেতু Docker Ubuntu ব্যবহার করছ, সেখানেও এই commands practice করতে পারবে।
+
+Step 1: Start a process
+
+sleep 300 &
+
+এখানে sleep 300 seconds চলবে।
+
+Step 2: Check running process
+
+ps aux
+
+Step 3: Find PID
+
+pgrep sleep
+
+Step 4: Check process details
+
+ps -p PID -f
+
+এখানে PID-এর জায়গায় actual process ID বসাবে।
+
+Step 5: Stop process
+
+kill PID
+
+Verify:
+
+pgrep sleep
+
+6. Foreground vs Background
+একটি practical example:
+
+Foreground:
+
+sleep 100
+
+এখন terminal এই command-এর জন্য অপেক্ষা করবে।
+
+Background:
+
+sleep 100 &
+
+এখন terminal আবার command নেওয়ার জন্য available থাকবে।
+
+বর্তমান shell-এর jobs দেখতে:
+
+jobs
+
+Background job foreground-এ আনতে:
+
+fg
+
+7. Process Priority – Nice Value
+Linux-এ process priority নিয়ন্ত্রণ করতে Nice value ব্যবহার হয়।
+
+Range:
+
+−
+20
+ to 
++
+19
+−20 to +19
+Nice Value
+
+Priority
+
+-20
+
+Highest priority
+
+0
+
+Default priority
+
++19
+
+Lowest priority
+
+Example:
+
+nice -n 10 sleep 300 &

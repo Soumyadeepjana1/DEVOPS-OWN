@@ -1,0 +1,119 @@
+dhoro amr ekta folder er permisonn onlyy 400  kintu tar vetorer file tar permison 777 
+
+tahole kmon vabe acces korte parbo
+খুব ভালো প্রশ্ন! Linux permission-এর একটি গুরুত্বপূর্ণ concept এখানে আছে: Directory Permission vs File Permission।
+
+ধরো তোমার folder structure:
+
+/project        400
+   |
+   └── app.txt  777
+এখন তোমার প্রশ্ন: Folder-এর permission 400, কিন্তু ভিতরের file-এর permission 777। তাহলে কি file access করতে পারবে?
+
+1. Folder permission 400-এর অর্থ
+400 = r--------
+
+Owner: Read permission
+
+Group: কোনো permission নেই
+
+Others: কোনো permission নেই
+
+কিন্তু Directory-এর ক্ষেত্রে x permission খুব গুরুত্বপূর্ণ।
+
+Directory-তে x না থাকলে তার ভিতরের file access করার জন্য traverse করা যায় না।
+
+2. File permission 777 হলেও কী হবে?
+777 = rwxrwxrwx
+
+File-এর নিজের permission সব user-এর জন্য Read, Write, Execute দেয়।
+
+কিন্তু parent directory-তে traverse permission না থাকলে file পর্যন্ত পৌঁছানো যাবে না।
+
+3. Practical Example
+mkdir project
+touch project/app.txt
+chmod 777 project/app.txt
+chmod 400 project
+
+এবার চেষ্টা করো:
+
+cat project/app.txt
+
+Permission Denied
+কারণ folder-এ execute (x) permission নেই।
+
+4. তাহলে কীভাবে access করবে?
+Directory-তে execute permission দিতে হবে।
+
+chmod 500 project
+
+এখন permission হবে:
+
+r-x------
+আবার চেষ্টা করো:
+
+cat project/app.txt
+
+এবার owner হিসেবে file read করতে পারবে।
+
+Interview Answer
+Even if a file has 777 permissions, we cannot access it if its parent directory does not have execute (x) permission. Execute permission on a directory is required to traverse it.
+
+মনে রাখবে:
+
+Directory r = ভিতরের নামের তালিকা দেখতে সাহায্য করে।
+
+Directory w = ভিতরের entries তৈরি, delete বা rename করতে সাহায্য করে (সাধারণত x-ও প্রয়োজন)।
+
+Directory x = ভিতরের file বা directory-তে পৌঁছাতে সাহায্য করে।
+
+File r = File-এর content পড়তে দেয়।
+
+Linux interview-এর জন্য এই concept খুব গুরুত্বপূর্ণ!
+
+jodi folder 700 and vetorer file 444 tahole acces kora jabe
+হ্যাঁ! অবশ্যই access করতে পারবে, যদি তুমি folder-এর owner হও।
+
+ধরো:
+
+/project       700
+   |
+   └── app.txt 444
+1. Folder permission 700
+700 = rwx------
+
+Owner → Read, Write, Execute
+
+Group → No permission
+
+Others → No permission
+
+2. File permission 444
+444 = r--r--r--
+
+Owner → Read
+
+Group → Read
+
+Others → Read
+
+3. Access করতে পারবে?
+হ্যাঁ। Owner হিসেবে:
+
+cat /project/app.txt
+
+Access Allowed
+কারণ:
+
+Folder-এর x permission আছে, তাই ভিতরে যেতে পারবে।
+
+File-এর r permission আছে, তাই content পড়তে পারবে।
+
+File-এর w permission নেই, তাই content পরিবর্তন করতে পারবে না।
+
+Interview Answer
+Yes, we can access and read the file because the directory has execute permission (700) and the file has read permission (444).
+
+মনে রাখবে: Directory x + File r = File read করা সম্ভব, যদি অন্য কোনো restriction না থাকে।
+

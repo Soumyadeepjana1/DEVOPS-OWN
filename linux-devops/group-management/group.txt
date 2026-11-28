@@ -1,0 +1,53 @@
+What is Group in Linux?
+Linux-এ Group হলো একাধিক user-কে একসঙ্গে organize করে তাদের file এবং directory access permissions manage করার system।
+
+সহজভাবে ধরো, একটি company-তে ৫ জন Developer আছে। প্রত্যেককে আলাদাভাবে permission না দিয়ে তাদের সবাইকে একটি developers group-এ রাখতে পারো।
+
+তাহলে group-এর permission দিয়ে তাদের access manage করা যায়।
+1. Real-world Example
+ধরো একটি company Linux server ব্যবহার করে।
+Linux Server
+
+Developers Group
+developers
+soumya
+
+rahul
+
+amit
+
+
+Testers Group
+testers
+june
+
+rohit
+
+
+
+Illustrative company user structure.
+
+এখানে:
+- soumya, rahul, amit → developers group
+- june, rohit → testers group
+এখন developers group-কে কোনো project directory-তে access দিলে group-এর সদস্যরা সেই permission অনুযায়ী কাজ করতে পারবে।
+2. Linux Group Types
+Linux-এ দুটি গুরুত্বপূর্ণ group category আছে:
+
+1. Primary Group
+
+প্রতিটি user-এর একটি primary group থাকে।
+
+Example:
+id soumya
+
+
+2. Secondary Group (Supplementary Group)
+
+একজন user একাধিক secondary group-এর member হতে পারে।
+
+Example:
+sudo usermod -aG developers soumya
+
+
+এখন soumya developers group-
